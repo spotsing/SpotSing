@@ -1,0 +1,4 @@
+# Project Roots And Configs
+
+rootProject.name = 'Spotsing'
+include('plugin')

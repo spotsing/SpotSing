@@ -1,0 +1,29 @@
+plugins {
+    id 'java-gradle-plugin'
+    id 'groovy'
+    id 'maven-publish'
+    id 'com.gradle.plugin-publish' version '1.2.1' 
+}
+
+group = 'net.spotsing'
+version = '1.0-dev'
+
+repositories {
+    mavenCentral()
+}
+
+gradlePlugin {
+    website = 'https://github.com/spotsing/'
+    vcsUrl = 'https://github.com/spotsing/SpotSing'
+    
+    plugins {
+        spotsing {
+            id = 'net.spotsing'
+            // Verifica que esta clase exista en src/main/groovy/net/spotsing/dev/SpotsingPlugin.groovy
+            implementationClass = 'net.spotsing.dev.SpotsingPlugin'
+            displayName = 'Spotsing Signer'
+            description = 'Plugin to sign JAR files and generate file reports in a .jar, preventing the loss of a class or file, verifying its validity, generating a .spot file, and signing the .mf file with valid files?'
+            tags.set(['signing', 'others', 'security']) // Usamos .set() para evitar el error de read-only
+        }
+    }
+}
